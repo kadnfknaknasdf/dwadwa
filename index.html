@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneyWise - 个人财务管理工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1>💰 MoneyWise</h1>
+            <p>智慧个人财务管理工具</p>
+        </header>
+
+        <!-- 月份选择器 -->
+        <div class="month-selector">
+            <button id="prevMonth">&lt;</button>
+            <span id="currentMonth"></span>
+            <button id="nextMonth">&gt;</button>
+        </div>
+
+        <!-- 统计卡片 -->
+        <div class="stats-cards">
+            <div class="stat-card income">
+                <h3>本月收入</h3>
+                <p class="amount" id="totalIncome">¥0.00</p>
+            </div>
+            <div class="stat-card expense">
+                <h3>本月支出</h3>
+                <p class="amount" id="totalExpense">¥0.00</p>
+            </div>
+            <div class="stat-card balance">
+                <h3>本月结余</h3>
+                <p class="amount" id="balance">¥0.00</p>
+            </div>
+        </div>
+
+        <!-- 预算设置 -->
+        <div class="budget-section">
+            <div class="budget-header">
+                <h3>📊 预算管理</h3>
+                <button id="setBudgetBtn" class="btn-small">设置预算</button>
+            </div>
+            <div class="budget-info">
+                <span>月度预算: <strong id="budgetAmount">¥0.00</strong></span>
+                <span>已使用: <strong id="budgetUsed">0%</strong></span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="budgetProgress"></div>
+            </div>
+            <p class="budget-warning" id="budgetWarning"></p>
+        </div>
+
+        <!-- 图表区域 -->
+        <div class="charts-section">
+            <div class="chart-container">
+                <h3>支出分类统计</h3>
+                <canvas id="expenseChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>收支趋势</h3>
+                <canvas id="trendChart"></canvas>
+            </div>
+        </div>
+
+        <!-- 添加交易表单 -->
+        <div class="add-transaction-section">
+            <h3>📝 记一笔</h3>
+            <form id="transactionForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>类型</label>
+                        <select id="type" required>
+                            <option value="expense">支出</option>
+                            <option value="income">收入</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>分类</label>
+                        <select id="category" required>
+                            <option value="餐饮">餐饮</option>
+                            <option value="交通">交通</option>
+                            <option value="购物">购物</option>
+                            <option value="娱乐">娱乐</option>
+                            <option value="医疗">医疗</option>
+                            <option value="教育">教育</option>
+                            <option value="住房">住房</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>金额</label>
+                        <input type="number" id="amount" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>日期</label>
+                        <input type="date" id="date" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>备注</label>
+                    <input type="text" id="description" placeholder="可选">
+                </div>
+                <button type="submit" class="btn-primary">添加记录</button>
+            </form>
+        </div>
+
+        <!-- 交易记录列表 -->
+        <div class="transactions-section">
+            <div class="section-header">
+                <h3>📋 交易记录</h3>
+                <button id="exportBtn" class="btn-small">导出数据</button>
+            </div>
+            <div class="transactions-list" id="transactionsList">
+                <!-- 动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 预算设置弹窗 -->
+    <div class="modal" id="budgetModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>设置月度预算</h3>
+            <form id="budgetForm">
+                <div class="form-group">
+                    <label>预算金额</label>
+                    <input type="number" id="budgetInput" step="0.01" min="0" required placeholder="0.00">
+                </div>
+                <button type="submit" class="btn-primary">保存</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
